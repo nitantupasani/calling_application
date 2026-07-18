@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalCall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-view" class="center-wrap">
+    <form id="login-form" class="card">
+      <h1>📞 LocalCall</h1>
+      <p class="sub">Sign in to start calling</p>
+      <label>Username <input id="login-username" autocomplete="username" required></label>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <div id="login-error" class="error" hidden></div>
+      <button type="submit" class="btn primary">Sign in</button>
+      <div class="seed-note">
+        Test accounts: <code>alice</code>, <code>bob</code>, <code>carol</code> — password <code>password123</code>
+      </div>
+    </form>
+  </div>
+
+  <!-- Main / contacts -->
+  <div id="main-view" hidden>
+    <header>
+      <div class="brand">📞 LocalCall</div>
+      <div class="me"><span id="me-name"></span> <button id="logout-btn" class="btn ghost small">Log out</button></div>
+    </header>
+    <main>
+      <h2>Contacts</h2>
+      <ul id="user-list"></ul>
+    </main>
+  </div>
+
+  <!-- Incoming call modal -->
+  <div id="incoming-modal" class="overlay" hidden>
+    <div class="card incoming">
+      <div id="incoming-icon" class="big-icon">📞</div>
+      <div id="incoming-name" class="peer-name"></div>
+      <div id="incoming-type" class="sub"></div>
+      <div class="row">
+        <button id="accept-btn" class="btn accept">Accept</button>
+        <button id="decline-btn" class="btn danger">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call screen -->
+  <div id="call-view" hidden>
+    <video id="remote-media" autoplay playsinline></video>
+    <video id="local-media" autoplay playsinline muted></video>
+    <div id="audio-card" hidden>
+      <div id="peer-avatar" class="avatar xl"></div>
+    </div>
+    <div class="call-topbar">
+      <div id="call-peer-name" class="peer-name"></div>
+      <div id="call-status" class="sub"></div>
+    </div>
+    <div class="call-controls">
+      <button id="mute-btn" class="btn ctrl" title="Mute / unmute">🎤</button>
+      <button id="cam-btn" class="btn ctrl" title="Camera on / off">📹</button>
+      <button id="hangup-btn" class="btn ctrl danger" title="Hang up">📞</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
